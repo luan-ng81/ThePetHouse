@@ -40,9 +40,13 @@ namespace WebAppTemplate.Models
 
         public List<ReviewModel> Reviews { get; set; }
 
+        [Required]
+        public DateTime DatetimeCreated { get; set; }
+
         public PetOwnerModel()
         {
             PetOwnerID = Guid.NewGuid();
+            DatetimeCreated = DateTime.UtcNow;
         }
 
     }

@@ -33,6 +33,7 @@ namespace WebAppTemplate.Models
         public ReviewModel()
         {
             ReviewID = Guid.NewGuid();
+            ReviewedDate = DateTime.UtcNow;
         }
     }
 }

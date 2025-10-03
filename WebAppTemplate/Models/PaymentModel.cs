@@ -40,6 +40,7 @@ namespace WebAppTemplate.Models
         public PaymentModel()
         {
             PaymentID = Guid.NewGuid();
+            PaymentDate = DateTime.UtcNow;
         }
     }
 }
