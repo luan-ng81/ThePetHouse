@@ -170,9 +170,60 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\AccountViewModels.cs" />
-    <Compile Include="Models\IdentityModels.cs" />
-    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Migrations\202509302306048_InitialCreate.cs" />
+    <Compile Include="Migrations\202509302306048_InitialCreate.Designer.cs">
+      <DependentUpon>202509302306048_InitialCreate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509302319450_AddPetOwners.cs" />
+    <Compile Include="Migrations\202509302319450_AddPetOwners.Designer.cs">
+      <DependentUpon>202509302319450_AddPetOwners.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509302341166_AddPets.cs" />
+    <Compile Include="Migrations\202509302341166_AddPets.Designer.cs">
+      <DependentUpon>202509302341166_AddPets.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509302348233_AddEmployees.cs" />
+    <Compile Include="Migrations\202509302348233_AddEmployees.Designer.cs">
+      <DependentUpon>202509302348233_AddEmployees.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510011800044_AddContactUs.cs" />
+    <Compile Include="Migrations\202510011800044_AddContactUs.Designer.cs">
+      <DependentUpon>202510011800044_AddContactUs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510011834357_AddPetOwnerships.cs" />
+    <Compile Include="Migrations\202510011834357_AddPetOwnerships.Designer.cs">
+      <DependentUpon>202510011834357_AddPetOwnerships.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510011920036_AddBookings.cs" />
+    <Compile Include="Migrations\202510011920036_AddBookings.Designer.cs">
+      <DependentUpon>202510011920036_AddBookings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510011931357_AddEmployeeBookingResponsibilities.cs" />
+    <Compile Include="Migrations\202510011931357_AddEmployeeBookingResponsibilities.Designer.cs">
+      <DependentUpon>202510011931357_AddEmployeeBookingResponsibilities.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510011945017_AddReviews.cs" />
+    <Compile Include="Migrations\202510011945017_AddReviews.Designer.cs">
+      <DependentUpon>202510011945017_AddReviews.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510012005343_AddPayments.cs" />
+    <Compile Include="Migrations\202510012005343_AddPayments.Designer.cs">
+      <DependentUpon>202510012005343_AddPayments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\ApplicationDbContext.cs" />
+    <Compile Include="Models\BookingModel.cs" />
+    <Compile Include="Models\ContactUsModel.cs" />
+    <Compile Include="Models\EmployeeBookingResponsibilityModel.cs" />
+    <Compile Include="Models\EmployeeModel.cs" />
+    <Compile Include="Models\PaymentModel.cs" />
+    <Compile Include="Models\PetModel.cs" />
+    <Compile Include="Models\PetOwnerModel.cs" />
+    <Compile Include="Models\PetOwnershipModel.cs" />
+    <Compile Include="Models\ReviewModel.cs" />
+    <Compile Include="ViewModels\AccountViewModels.cs" />
+    <Compile Include="Models\ApplicationUser.cs" />
+    <Compile Include="ViewModels\ManageViewModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -287,6 +338,38 @@
     <Content Include="Scripts\bootstrap.bundle.js.map" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202509302306048_InitialCreate.resx">
+      <DependentUpon>202509302306048_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509302319450_AddPetOwners.resx">
+      <DependentUpon>202509302319450_AddPetOwners.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509302341166_AddPets.resx">
+      <DependentUpon>202509302341166_AddPets.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509302348233_AddEmployees.resx">
+      <DependentUpon>202509302348233_AddEmployees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510011800044_AddContactUs.resx">
+      <DependentUpon>202510011800044_AddContactUs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510011834357_AddPetOwnerships.resx">
+      <DependentUpon>202510011834357_AddPetOwnerships.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510011920036_AddBookings.resx">
+      <DependentUpon>202510011920036_AddBookings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510011931357_AddEmployeeBookingResponsibilities.resx">
+      <DependentUpon>202510011931357_AddEmployeeBookingResponsibilities.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510011945017_AddReviews.resx">
+      <DependentUpon>202510011945017_AddReviews.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510012005343_AddPayments.resx">
+      <DependentUpon>202510012005343_AddPayments.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
