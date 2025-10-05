@@ -31,9 +31,13 @@ namespace WebAppTemplate.Models
 
         public List<EmployeeBookingResponsibilityModel> EmployeeBookingResponsibilities { get; set; }
 
+        [Required]
+        public DateTime DatetimeCreated { get; set; }
+
         public EmployeeModel()
         {
             EmployeeID = Guid.NewGuid();
+            DatetimeCreated = DateTime.UtcNow;
         }
 
     }

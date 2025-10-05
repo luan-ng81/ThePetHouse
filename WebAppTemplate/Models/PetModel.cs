@@ -32,9 +32,13 @@ namespace WebAppTemplate.Models
 
         public List<ReviewModel> Reviews { get; set; }
 
+        [Required]
+        public DateTime DatetimeCreated { get; set; }
+
         public PetModel()
         {
             PetID = Guid.NewGuid();
+            DatetimeCreated = DateTime.UtcNow;
         }
 
     }

@@ -23,9 +23,11 @@ namespace WebAppTemplate.Models
         [Required]
         public DateTime SentDate { get; set; }
 
+
         public ContactUsModel()
         {
             ContactUsID = Guid.NewGuid();
+            SentDate = DateTime.UtcNow;
         }
 
 

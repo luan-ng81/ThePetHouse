@@ -27,6 +27,7 @@ namespace WebAppTemplate.Models
         public EmployeeBookingResponsibilityModel()
         {
             EmployeeBookingResponsibilityID = Guid.NewGuid();
+            AssignedDate = DateTime.UtcNow;
         }
     }
 }

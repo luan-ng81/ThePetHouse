@@ -49,9 +49,13 @@ namespace WebAppTemplate.Models
         [Required]
         public List<PaymentModel> Payments { get; set; }
 
+        [Required]
+        public DateTime DatetimeCreated { get; set; }
+
         public BookingModel()
         {
             BookingID = Guid.NewGuid();
+            DatetimeCreated = DateTime.UtcNow;
         }
     }
 }

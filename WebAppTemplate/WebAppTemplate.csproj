@@ -210,6 +210,10 @@
     <Compile Include="Migrations\202510012005343_AddPayments.Designer.cs">
       <DependentUpon>202510012005343_AddPayments.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510030238558_AddCreatedDateForModels.cs" />
+    <Compile Include="Migrations\202510030238558_AddCreatedDateForModels.Designer.cs">
+      <DependentUpon>202510030238558_AddCreatedDateForModels.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ApplicationDbContext.cs" />
     <Compile Include="Models\BookingModel.cs" />
@@ -369,6 +373,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202510012005343_AddPayments.resx">
       <DependentUpon>202510012005343_AddPayments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510030238558_AddCreatedDateForModels.resx">
+      <DependentUpon>202510030238558_AddCreatedDateForModels.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
