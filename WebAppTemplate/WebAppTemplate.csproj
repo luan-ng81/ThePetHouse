@@ -214,6 +214,14 @@
     <Compile Include="Migrations\202510030238558_AddCreatedDateForModels.Designer.cs">
       <DependentUpon>202510030238558_AddCreatedDateForModels.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510081620000_UpdateContactUs.cs" />
+    <Compile Include="Migrations\202510081620000_UpdateContactUs.Designer.cs">
+      <DependentUpon>202510081620000_UpdateContactUs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202510081745113_RemoveIpAddressInContactForm.cs" />
+    <Compile Include="Migrations\202510081745113_RemoveIpAddressInContactForm.Designer.cs">
+      <DependentUpon>202510081745113_RemoveIpAddressInContactForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ApplicationDbContext.cs" />
     <Compile Include="Models\BookingModel.cs" />
@@ -227,6 +235,7 @@
     <Compile Include="Models\ReviewModel.cs" />
     <Compile Include="ViewModels\AccountViewModels.cs" />
     <Compile Include="Models\ApplicationUser.cs" />
+    <Compile Include="ViewModels\ContactUsSubmissionVM.cs" />
     <Compile Include="ViewModels\ManageViewModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
@@ -307,6 +316,7 @@
     <Content Include="Views\Admin\Pets.cshtml" />
     <Content Include="Views\Bookings\Index.cshtml" />
     <Content Include="Views\ContactUs\Index.cshtml" />
+    <Content Include="Views\ContactUs\Success.cshtml" />
     <Content Include="Views\Hours\Index.cshtml" />
     <Content Include="Views\MyAccount\Index.cshtml" />
     <Content Include="Views\Pets\Index.cshtml" />
@@ -376,6 +386,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202510030238558_AddCreatedDateForModels.resx">
       <DependentUpon>202510030238558_AddCreatedDateForModels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510081620000_UpdateContactUs.resx">
+      <DependentUpon>202510081620000_UpdateContactUs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510081745113_RemoveIpAddressInContactForm.resx">
+      <DependentUpon>202510081745113_RemoveIpAddressInContactForm.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
