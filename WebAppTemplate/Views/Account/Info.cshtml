@@ -1,0 +1,13 @@
+@{
+    ViewBag.Title = "Information";
+}
+
+<main aria-labelledby="title">
+    <h2 id="title">@ViewBag.Title</h2>
+    <div class="alert alert-info">
+        @ViewBag.Message
+    </div>
+    <p>
+        @Html.ActionLink("Return to Home", "Index", "Home", null, new { @class = "btn btn-outline-dark" })
+    </p>
+</main>
