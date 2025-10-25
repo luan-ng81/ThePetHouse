@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using WebAppTemplate.Models;
 
 namespace WebAppTemplate
 {
@@ -16,6 +17,9 @@ namespace WebAppTemplate
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+            // Load email service credentials from Web.config
+            EmailServiceCredentials.PopulateEmailCredentialsFromAppConfig();
         }
     }
 }
