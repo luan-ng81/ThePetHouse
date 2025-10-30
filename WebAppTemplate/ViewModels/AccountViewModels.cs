@@ -65,6 +65,19 @@ namespace WebAppTemplate.Models
     public class RegisterViewModel
     {
         [Required]
+        [Display(Name = "Account Type")]
+        public string UserType { get; set; }
+
+        [Required]
+        [Display(Name = "Full Name")]
+        public string Name { get; set; }
+
+        [Required]
+        [Phone]
+        [Display(Name = "Phone Number")]
+        public string PhoneNumber { get; set; }
+
+        [Required]
         [EmailAddress]
         [Display(Name = "Email")]
         public string Email { get; set; }
@@ -79,6 +92,13 @@ namespace WebAppTemplate.Models
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; }
+
+        [Required]
+        [Display(Name = "Address")]
+        public string Address { get; set; }
+
+        [Display(Name = "Payment Information")]
+        public string PaymentInfo { get; set; }
     }
 
     public class ResetPasswordViewModel
