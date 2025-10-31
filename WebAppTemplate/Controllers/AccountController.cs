@@ -160,20 +160,81 @@ namespace WebAppTemplate.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new ApplicationUser { UserName = model.Email, Email = model.Email };
-                var result = await UserManager.CreateAsync(user, model.Password);
-                if (result.Succeeded)
+                // Validate PaymentInfo for PetOwner
+                if (model.UserType == "PetOwner" && string.IsNullOrWhiteSpace(model.PaymentInfo))
                 {
-                    // Send an email with confirmation link
-                    string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
-                    var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
-                    await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
-
-                    // Redirect to page telling user to check their email
-                    ViewBag.Message = "Registration successful! Please check your email to confirm your account before logging in.";
-                    return View("Info");
+                    ModelState.AddModelError("PaymentInfo", "Payment information is required for Pet Owners.");
+                    return View(model);
                 }
-                AddErrors(result);
+
+                using (var db = new ApplicationDbContext())
+                {
+                    Guid? employeeId = null;
+                    Guid? petOwnerId = null;
+
+                    // Create Employee or PetOwner record based on user type
+                    if (model.UserType == "Employee")
+                    {
+                        var employee = new EmployeeModel
+                        {
+                            Name = model.Name,
+                            PhoneNumber = model.PhoneNumber,
+                            Email = model.Email,
+                            Password = model.Password,
+                            Address = model.Address,
+                            Role = "Employee"
+                        };
+                        db.EmployeeModels.Add(employee);
+                        await db.SaveChangesAsync();
+                        employeeId = employee.EmployeeID;
+                    }
+                    else if (model.UserType == "PetOwner")
+                    {
+                        var petOwner = new PetOwnerModel
+                        {
+                            Name = model.Name,
+                            PhoneNumber = model.PhoneNumber,
+                            Email = model.Email,
+                            Password = model.Password,
+                            Address = model.Address,
+                            PaymentInfo = model.PaymentInfo,
+                            Role = "PetOwner"
+                        };
+                        db.PetOwnerModels.Add(petOwner);
+                        await db.SaveChangesAsync();
+                        petOwnerId = petOwner.PetOwnerID;
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("UserType", "Please select a valid account type.");
+                        return View(model);
+                    }
+
+                    // Create ApplicationUser
+                    var user = new ApplicationUser
+                    {
+                        UserName = model.Email,
+                        Email = model.Email,
+                        PhoneNumber = model.PhoneNumber,
+                        UserType = model.UserType,
+                        EmployeeID = employeeId,
+                        PetOwnerID = petOwnerId
+                    };
+
+                    var result = await UserManager.CreateAsync(user, model.Password);
+                    if (result.Succeeded)
+                    {
+                        // Send an email with confirmation link
+                        string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
+                        var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
+                        await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
+
+                        // Redirect to page telling user to check their email
+                        ViewBag.Message = "Registration successful! Please check your email to confirm your account before logging in.";
+                        return View("Info");
+                    }
+                    AddErrors(result);
+                }
             }
 
             // If we got this far, something failed, redisplay form

@@ -222,6 +222,10 @@
     <Compile Include="Migrations\202510081745113_RemoveIpAddressInContactForm.Designer.cs">
       <DependentUpon>202510081745113_RemoveIpAddressInContactForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202510300544512_UpdateApplicationUserForRegistration.cs" />
+    <Compile Include="Migrations\202510300544512_UpdateApplicationUserForRegistration.Designer.cs">
+      <DependentUpon>202510300544512_UpdateApplicationUserForRegistration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ApplicationDbContext.cs" />
     <Compile Include="Models\BookingModel.cs" />
@@ -386,6 +390,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202510081745113_RemoveIpAddressInContactForm.resx">
       <DependentUpon>202510081745113_RemoveIpAddressInContactForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202510300544512_UpdateApplicationUserForRegistration.resx">
+      <DependentUpon>202510300544512_UpdateApplicationUserForRegistration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

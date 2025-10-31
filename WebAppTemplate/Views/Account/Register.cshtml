@@ -12,24 +12,82 @@
         <h4>Create a new account.</h4>
         <hr />
         @Html.ValidationSummary("", new { @class = "text-danger" })
-        <div class="row">
+
+        <div class="row mb-3">
+            @Html.LabelFor(m => m.UserType, new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                <div class="form-check">
+                    @Html.RadioButtonFor(m => m.UserType, "PetOwner", new { @class = "form-check-input", id = "radioPetOwner" })
+                    <label class="form-check-label" for="radioPetOwner">
+                        Pet Owner
+                    </label>
+                </div>
+                <div class="form-check">
+                    @Html.RadioButtonFor(m => m.UserType, "Employee", new { @class = "form-check-input", id = "radioEmployee" })
+                    <label class="form-check-label" for="radioEmployee">
+                        Employee
+                    </label>
+                </div>
+                @Html.ValidationMessageFor(m => m.UserType, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            @Html.LabelFor(m => m.Name, new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
             @Html.LabelFor(m => m.Email, new { @class = "col-md-2 col-form-label" })
             <div class="col-md-10">
                 @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
             </div>
         </div>
-        <div class="row">
+
+        <div class="row mb-3">
+            @Html.LabelFor(m => m.PhoneNumber, new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "e.g., 123-456-7890" })
+                @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            @Html.LabelFor(m => m.Address, new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Address, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3" id="paymentInfoGroup" style="display: none;">
+            @Html.LabelFor(m => m.PaymentInfo, new { @class = "col-md-2 col-form-label" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.PaymentInfo, new { @class = "form-control", placeholder = "Credit card, bank account, etc." })
+                @Html.ValidationMessageFor(m => m.PaymentInfo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row mb-3">
             @Html.LabelFor(m => m.Password, new { @class = "col-md-2 col-form-label" })
             <div class="col-md-10">
                 @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
             </div>
         </div>
-        <div class="row">
+
+        <div class="row mb-3">
             @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 col-form-label" })
             <div class="col-md-10">
                 @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
             </div>
         </div>
+
         <div class="row">
             <div class="offset-md-2 col-md-10">
                 <input type="submit" value="Register" class="btn btn-outline-dark" />
@@ -40,4 +98,19 @@
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Show/hide payment info based on user type selection
+            $('input[name="UserType"]').change(function () {
+                if ($('#radioPetOwner').is(':checked')) {
+                    $('#paymentInfoGroup').show();
+                } else {
+                    $('#paymentInfoGroup').hide();
+                }
+            });
+
+            // Trigger change event on page load if a selection exists
+            $('input[name="UserType"]:checked').trigger('change');
+        });
+    </script>
 }
