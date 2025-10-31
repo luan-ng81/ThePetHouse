@@ -1,5 +1,5 @@
-name: WebAppTemplate
-run-name: WebAppTemplateCI
+name: ThePetHouse
+run-name: ThePetHouseCI
 on:
   push:
     branches:
@@ -16,7 +16,7 @@ env:
   BUILD_CONFIGURATION: Release
   PUBLISH_DIR: '${{ github.workspace }}/publish'
   PACKAGENAME: 'test-deploy'
-  PACKAGE_TMP_DIR: '${{ github.workspace }}\\WebAppTemplate\\obj\\Release\\Package\\PackageTmp'
+  PACKAGE_TMP_DIR: '${{ github.workspace }}\\ThePetHouse\\obj\\Release\\Package\\PackageTmp'
 
 permissions:
   contents: read
@@ -64,7 +64,7 @@ jobs:
     - name: Zip Publish Directory
       shell: powershell
       run: |
-        $zipPath = "${env:PUBLISH_DIR}\WebAppTemplate.zip"
+        $zipPath = "${env:PUBLISH_DIR}\ThePetHouse.zip"
         $sourcePath = "${env:PACKAGE_TMP_DIR}"
         Write-Output "Zipping contents of $sourcePath to $zipPath"
         if (Test-Path $zipPath) { Remove-Item $zipPath }

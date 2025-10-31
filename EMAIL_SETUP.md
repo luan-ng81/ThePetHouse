@@ -12,7 +12,7 @@ This project uses a separate configuration file for email credentials to keep se
 
 ### For Development
 
-1. Navigate to the `WebAppTemplate` folder
+1. Navigate to the `ThePetHouse` folder
 2. Copy `Web.secrets.config.example` to `Web.secrets.config`:
    ```
    cp Web.secrets.config.example Web.secrets.config
@@ -60,7 +60,7 @@ For production environments (Azure, AWS, etc.), use environment-specific configu
 ## Troubleshooting
 
 **"Configuration section not found"**
-- Make sure `Web.secrets.config` exists in the `WebAppTemplate` folder
+- Make sure `Web.secrets.config` exists in the `ThePetHouse` folder
 - Verify the file name matches exactly (case-sensitive)
 
 **"Authentication failed"**
